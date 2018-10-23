@@ -37,7 +37,7 @@ jq '[.Constituencies.Constituency[] | select(.ONSCode != null) | {consituency_id
 ## Combined MP/Constituency data
 
 ```
-jq ???
+jq -s '[ .[0] + .[1] | group_by(.constituency_name)[] | select(length > 1) | add ]' mp-data-out.json constituency-data-out.json > full-mp-data.json
 ```
 
 ## Postcodes
