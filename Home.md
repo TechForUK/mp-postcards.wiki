@@ -13,7 +13,7 @@ curl -L -X GET \
 ```
 
 ```
-jq '[.[] | {message: .commit.message, name: .commit.committer.name}]'
+jq '[.Members.Member[] | {id: .["@Member_Id"], full_title: .FullTitle, party_id: .Party["@Id"], party_name: .Party["#text"], constituency_name: .MemberFrom}]'
 ```
 
 - "@Member_Id" (Member_Id)
@@ -24,6 +24,15 @@ jq '[.[] | {message: .commit.message, name: .commit.committer.name}]'
   - "@Id" (Party_Id)
   - "#text" (Party_Name)
 - "MemberFrom" (Constituency)
+
+## Constituencies
+
+Accept: application/json
+http://data.parliament.uk/membersdataplatform/services/mnis/ReferenceData/Constituencies/
+
+```
+jq '[.Constituencies.Constituency[] | select(.ONSCode != null) | {id: .ONSCode}]'
+```
 
 ## Postcodes
 
